@@ -35,6 +35,7 @@ Route::get('/dashboard', function () {
 
 // Super Admin Routes - hanya untuk super admin
 Route::middleware(['auth', 'role:super_admin'])->prefix('admin')->group(function () {
+    Route::get('/users/search', [AdminManagementController::class, 'search'])->name('admin.search');
     Route::resource('users', AdminManagementController::class)->names([
         'index' => 'admin.index',
         'create' => 'admin.create',
@@ -64,6 +65,7 @@ Route::middleware(['auth', 'role:super_admin,admin'])->prefix('superadmin')->nam
 
     // History
     Route::get('/history', [HistoryController::class, 'index'])->name('history');
+    Route::get('/history/search', [HistoryController::class, 'search'])->name('history.search');
 });
 
 // User Profile Routes

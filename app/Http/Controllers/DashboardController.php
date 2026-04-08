@@ -17,6 +17,7 @@ class DashboardController extends Controller
         $outOfStockItems = Item::where('stok', 0)->count();
 
         $recentActivities = StockMovement::with(['item', 'user'])
+            ->where('created_at', '>=', now()->subWeek())
             ->latest()
             ->take(5)
             ->get();

@@ -25,6 +25,32 @@ class AdminManagementController extends Controller
         return view('admin_account', compact('admins'));
     }
 
+    public function search(Request $request)
+    {
+        $query = User::with('role');
+
+        // Filter hanya admin
+        $query->whereHas('role', function($q) {
+            $q->where('name', 'admin');
+        });
+
+        // Search functionality
+        if ($request->has('search') && $request->search != '') {
+            $search = $request->search;
+            $query->where(function($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%');
+            });
+        }
+
+        $admins = $query->latest()->limit(100)->get();
+
+        return response()->json([
+            'admins' => $admins,
+            'count' => $admins->count()
+        ]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */

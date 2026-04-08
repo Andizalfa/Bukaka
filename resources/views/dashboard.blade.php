@@ -6,7 +6,7 @@
 @section('content')
 <div class="p-8">
     <!-- Stats Cards -->
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
         <!-- Total Items -->
         <div class="bg-white rounded-2xl shadow-sm p-6 hover:shadow-md transition">
             <div class="flex items-start justify-between mb-4">

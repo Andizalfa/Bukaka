@@ -10,8 +10,8 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="font-sans antialiased" style="background-color: #F5F9FC;">
-    <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0">
-        <div class="w-full sm:max-w-md mt-6 px-8 py-10 bg-white shadow-xl overflow-hidden sm:rounded-2xl">
+    <div class="min-h-screen flex flex-col justify-center items-center px-4 py-6">
+        <div class="w-full max-w-[90%] sm:max-w-md md:max-w-lg lg:max-w-xl px-4 sm:px-8 md:px-10 py-6 sm:py-8 md:py-10 bg-white shadow-xl overflow-hidden rounded-xl sm:rounded-2xl">
             @yield('content')
         </div>
     </div>
